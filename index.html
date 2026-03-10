@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Expert Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #080810;
+  --surface: #10101e;
+  --card: #16162a;
+  --border: #252540;
+  --gold: #e2b96a;
+  --gold2: #f5d89a;
+  --blue: #6b9fff;
+  --purple: #a78bfa;
+  --green: #4ade80;
+  --pink: #f472b6;
+  --red: #f87171;
+  --text: #e8e8f8;
+  --muted: #7878aa;
+  --dim: #444466;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body { font-family:'Sarabun',sans-serif; background:var(--bg); color:var(--text); overflow-x:hidden; }
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width:6px; }
+::-webkit-scrollbar-track { background:var(--bg); }
+::-webkit-scrollbar-thumb { background:var(--border); border-radius:3px; }
+
+/* ─── HERO ─── */
+.hero {
+  min-height: 100vh;
+  display: flex; flex-direction:column; align-items:center; justify-content:center;
+  text-align:center; padding:60px 24px;
+  position:relative; overflow:hidden;
+}
+.hero-grid {
+  position:absolute; inset:0;
+  background-image: linear-gradient(rgba(107,159,255,0.04) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(107,159,255,0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+.hero-glow {
+  position:absolute; top:20%; left:50%; transform:translateX(-50%);
+  width:700px; height:400px;
+  background: radial-gradient(ellipse, rgba(226,185,106,0.08) 0%, rgba(107,159,255,0.05) 40%, transparent 70%);
+  pointer-events:none;
+}
+.hero-pill {
+  display:inline-flex; align-items:center; gap:8px;
+  border:1px solid var(--border); border-radius:100px;
+  padding:8px 20px; font-size:13px; color:var(--muted);
+  margin-bottom:32px;
+  background:rgba(22,22,42,0.8);
+  animation: fadeUp .5s ease both;
+}
+.hero-pill span { color:var(--green); font-size:10px; }
+.hero h1 {
+  font-family:'Space Mono',monospace;
+  font-size:clamp(28px,7vw,68px);
+  line-height:1.1; font-weight:700;
+  animation:fadeUp .5s .1s ease both; opacity:0;
+  letter-spacing:-2px;
+}
+.hero h1 em { font-style:normal; color:var(--gold); }
+.hero-sub {
+  margin-top:20px; color:var(--muted); font-size:18px;
+  max-width:520px; line-height:1.7;
+  animation:fadeUp .5s .2s ease both; opacity:0;
+}
+.hero-cta {
+  margin-top:40px; display:flex; gap:12px; flex-wrap:wrap; justify-content:center;
+  animation:fadeUp .5s .3s ease both; opacity:0;
+}
+.btn {
+  padding:12px 28px; border-radius:10px; border:none; cursor:pointer;
+  font-family:'Sarabun',sans-serif; font-size:15px; font-weight:700;
+  transition:all .2s;
+}
+.btn-gold { background:var(--gold); color:#000; }
+.btn-gold:hover { background:var(--gold2); transform:translateY(-2px); }
+.btn-ghost { background:transparent; border:1px solid var(--border); color:var(--muted); }
+.btn-ghost:hover { border-color:var(--gold); color:var(--gold); }
+
+/* ─── NAV ─── */
+.sticky-nav {
+  position:sticky; top:0; z-index:100;
+  background:rgba(8,8,16,0.95);
+  border-bottom:1px solid var(--border);
+  padding:0 24px;
+  backdrop-filter:blur(20px);
+}
+.nav-inner {
+  max-width:1100px; margin:0 auto;
+  display:flex; gap:4px; overflow-x:auto;
+  scrollbar-width:none;
+}
+.nav-inner::-webkit-scrollbar { display:none; }
+.nav-btn {
+  padding:16px 18px; border:none; background:transparent;
+  color:var(--muted); cursor:pointer; white-space:nowrap;
+  font-family:'Sarabun',sans-serif; font-size:14px; font-weight:600;
+  border-bottom:2px solid transparent;
+  transition:all .2s;
+}
+.nav-btn:hover { color:var(--text); }
+.nav-btn.active { color:var(--gold); border-bottom-color:var(--gold); }
+
+/* ─── LAYOUT ─── */
+.main { max-width:1100px; margin:0 auto; padding:60px 24px 100px; }
+.section { display:none; }
+.section.active { display:block; animation:fadeUp .3s ease; }
+
+/* ─── PRODUCT HERO CARDS ─── */
+.product-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:20px; margin-bottom:40px; }
+.product-card {
+  border-radius:20px; padding:32px;
+  position:relative; overflow:hidden;
+  border:1px solid var(--border);
+  transition:transform .2s, border-color .2s;
+  cursor:default;
+}
+.product-card:hover { transform:translateY(-4px); }
+.product-card.chat { background:linear-gradient(135deg,#13132a,#1a1a30); }
+.product-card.chat:hover { border-color:var(--blue); }
+.product-card.cowork { background:linear-gradient(135deg,#1a1308,#2a1f0a); }
+.product-card.cowork:hover { border-color:var(--gold); }
+.product-card.code { background:linear-gradient(135deg,#0a1a0a,#0d250d); }
+.product-card.code:hover { border-color:var(--green); }
+
+.product-icon { font-size:36px; margin-bottom:16px; display:block; }
+.product-name { font-family:'Space Mono',monospace; font-size:22px; font-weight:700; margin-bottom:8px; }
+.product-badge {
+  display:inline-block; padding:3px 10px; border-radius:100px; font-size:11px;
+  font-weight:700; letter-spacing:1px; margin-bottom:16px;
+}
+.badge-blue { background:rgba(107,159,255,0.15); color:var(--blue); }
+.badge-gold { background:rgba(226,185,106,0.15); color:var(--gold); }
+.badge-green { background:rgba(74,222,128,0.15); color:var(--green); }
+.badge-purple { background:rgba(167,139,250,0.15); color:var(--purple); }
+.badge-pink { background:rgba(244,114,182,0.15); color:var(--pink); }
+
+.product-desc { color:var(--muted); line-height:1.8; font-size:15px; margin-bottom:16px; }
+.product-tags { display:flex; flex-wrap:wrap; gap:6px; }
+.ptag {
+  padding:4px 12px; border-radius:6px; font-size:12px;
+  background:rgba(255,255,255,0.05); color:var(--muted); font-weight:600;
+}
+
+/* ─── COMPARISON TABLE ─── */
+.compare-wrap { overflow-x:auto; margin-bottom:40px; }
+table { width:100%; border-collapse:collapse; min-width:600px; }
+thead th {
+  padding:16px 20px; text-align:left; font-size:13px; letter-spacing:2px;
+  text-transform:uppercase; color:var(--muted);
+  background:var(--surface); border-bottom:1px solid var(--border);
+}
+thead th:first-child { border-radius:12px 0 0 0; }
+thead th:last-child { border-radius:0 12px 0 0; }
+tbody tr { border-bottom:1px solid rgba(255,255,255,0.04); transition:background .15s; }
+tbody tr:hover { background:rgba(255,255,255,0.02); }
+td { padding:14px 20px; font-size:14px; vertical-align:middle; }
+td:first-child { color:var(--muted); font-weight:600; }
+.check { color:var(--green); font-size:18px; }
+.cross { color:var(--red); font-size:18px; font-weight:300; }
+.partial { color:var(--gold); font-size:16px; }
+
+/* ─── DETAIL CARDS ─── */
+.card {
+  background:var(--card); border:1px solid var(--border);
+  border-radius:16px; padding:28px; margin-bottom:20px;
+  transition:border-color .2s;
+}
+.card:hover { border-color:rgba(226,185,106,0.3); }
+.card-title {
+  display:flex; align-items:center; gap:12px;
+  margin-bottom:16px;
+}
+.card-icon {
+  width:44px; height:44px; border-radius:12px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:20px; flex-shrink:0;
+}
+.ci-blue { background:rgba(107,159,255,0.15); }
+.ci-gold { background:rgba(226,185,106,0.15); }
+.ci-green { background:rgba(74,222,128,0.15); }
+.ci-purple { background:rgba(167,139,250,0.15); }
+.ci-pink { background:rgba(244,114,182,0.15); }
+.card h3 { font-size:19px; font-weight:700; }
+.card h3 small { font-size:13px; font-weight:400; color:var(--muted); display:block; margin-top:2px; }
+.card p { color:var(--muted); line-height:1.8; font-size:15px; }
+
+/* ─── STEPS ─── */
+.steps { display:flex; flex-direction:column; gap:10px; margin-top:16px; }
+.step {
+  display:flex; gap:14px; align-items:flex-start;
+  background:rgba(255,255,255,0.03); border-radius:10px; padding:14px 16px;
+  border:1px solid var(--border);
+}
+.sn {
+  width:28px; height:28px; border-radius:50%;
+  background:var(--gold); color:#000;
+  display:flex; align-items:center; justify-content:center;
+  font-size:13px; font-weight:800; flex-shrink:0;
+}
+.sn.blue { background:var(--blue); }
+.sn.green { background:var(--green); }
+.sn.check-icon { background:rgba(74,222,128,0.15); color:var(--green); font-size:16px; }
+.step-body strong { display:block; font-size:15px; margin-bottom:2px; }
+.step-body span { color:var(--muted); font-size:14px; }
+
+/* ─── CODE BLOCK ─── */
+.code-ex {
+  background:#0d0d18; border:1px solid var(--border);
+  border-left:3px solid var(--green);
+  border-radius:10px; padding:16px 18px; margin-top:14px;
+  font-family:'Space Mono',monospace; font-size:13px;
+  line-height:1.7; color:#a8e6a3; overflow-x:auto;
+}
+.code-ex .cmt { color:var(--dim); }
+.code-ex .cmd { color:var(--gold); }
+.code-ex .str { color:var(--blue); }
+
+/* ─── EXAMPLE BOX ─── */
+.ex-box {
+  background:rgba(226,185,106,0.06); border:1px solid rgba(226,185,106,0.2);
+  border-radius:10px; padding:16px 18px; margin-top:14px;
+}
+.ex-label { font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--gold); font-weight:700; margin-bottom:8px; }
+.ex-box p { font-size:14px; line-height:1.7; }
+.ex-box code {
+  background:rgba(226,185,106,0.1); color:var(--gold);
+  padding:2px 8px; border-radius:4px; font-family:'Space Mono',monospace; font-size:12px;
+}
+
+/* ─── TIP / WARNING ─── */
+.tip {
+  display:flex; gap:14px; align-items:flex-start;
+  background:rgba(107,159,255,0.06); border:1px solid rgba(107,159,255,0.2);
+  border-radius:12px; padding:18px 20px; margin-top:16px;
+}
+.tip-i { font-size:20px; flex-shrink:0; }
+.tip p { font-size:14px; line-height:1.7; }
+.tip strong { color:var(--blue); }
+
+.warn {
+  display:flex; gap:14px; align-items:flex-start;
+  background:rgba(248,113,113,0.06); border:1px solid rgba(248,113,113,0.2);
+  border-radius:12px; padding:18px 20px; margin-top:16px;
+}
+.warn p { font-size:14px; line-height:1.7; }
+.warn strong { color:var(--red); }
+
+.pro-tip {
+  display:flex; gap:14px;
+  background:rgba(74,222,128,0.06); border:1px solid rgba(74,222,128,0.2);
+  border-radius:12px; padding:18px 20px; margin-top:16px;
+}
+.pro-tip p { font-size:14px; line-height:1.7; }
+.pro-tip strong { color:var(--green); }
+
+/* ─── SECTION HEADER ─── */
+.sec-header { margin-bottom:32px; }
+.sec-tag {
+  display:inline-block; font-size:11px; letter-spacing:3px;
+  text-transform:uppercase; color:var(--gold); font-weight:700;
+  margin-bottom:12px;
+}
+.sec-header h2 { font-family:'Space Mono',monospace; font-size:clamp(22px,4vw,36px); font-weight:700; }
+.sec-header p { color:var(--muted); margin-top:10px; font-size:16px; max-width:600px; line-height:1.7; }
+
+/* ─── GRID ─── */
+.grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:20px; }
+.grid-3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; }
+
+/* ─── TECHNIQUE CARDS ─── */
+.tech-card {
+  background:var(--card); border:1px solid var(--border);
+  border-radius:14px; padding:22px; position:relative;
+  transition:all .2s;
+}
+.tech-card:hover { border-color:var(--purple); transform:translateY(-2px); }
+.tech-num {
+  font-family:'Space Mono',monospace; font-size:36px; font-weight:700;
+  color:var(--border); position:absolute; top:16px; right:20px;
+}
+.tech-card h4 { font-size:17px; margin-bottom:8px; color:var(--text); }
+.tech-card p { font-size:14px; color:var(--muted); line-height:1.7; }
+.tech-card .ex { margin-top:10px; font-size:13px; color:var(--purple); font-family:'Space Mono',monospace; background:rgba(167,139,250,0.08); padding:8px 12px; border-radius:8px; }
+
+/* ─── SEPARATOR ─── */
+.sep { border:none; border-top:1px solid var(--border); margin:36px 0; }
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(16px); }
+  to { opacity:1; transform:translateY(0); }
+}
+
+/* ─── PLAN TABLE ─── */
+.plan-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:16px; margin-bottom:32px; }
+.plan-card {
+  background:var(--card); border:1px solid var(--border); border-radius:16px; padding:24px;
+  transition:border-color .2s;
+}
+.plan-card:hover { border-color:var(--gold); }
+.plan-name { font-family:'Space Mono',monospace; font-size:16px; font-weight:700; margin-bottom:4px; }
+.plan-price { font-size:24px; font-weight:800; color:var(--gold); margin-bottom:4px; }
+.plan-price small { font-size:13px; color:var(--muted); font-weight:400; }
+.plan-desc { font-size:13px; color:var(--muted); margin-bottom:14px; }
+.plan-features { list-style:none; display:flex; flex-direction:column; gap:6px; }
+.plan-features li { font-size:13px; display:flex; gap:8px; align-items:flex-start; }
+.plan-features li::before { content:'✓'; color:var(--green); flex-shrink:0; font-weight:700; }
+
+/* ─── HIGHLIGHT ─── */
+.hl { color:var(--gold); font-weight:700; }
+.hl-blue { color:var(--blue); }
+.hl-green { color:var(--green); }
+.hl-purple { color:var(--purple); }
+.hl-pink { color:var(--pink); }
+</style>
+</head>
+<body>
+
+<!-- ─── HERO ─── -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-pill"><span>●</span> Expert Guide — Claude 2026</div>
+  <h1>คู่มือ <em>Master</em><br>การใช้งาน Claude</h1>
+  <p class="hero-sub">เจาะลึกทุกผลิตภัณฑ์ — Chat, Cowork, Claude Code<br>เทคนิคขั้นสูง และวิธีใช้ให้ได้ผลสูงสุด</p>
+  <div class="hero-cta">
+    <button class="btn btn-gold" onclick="document.querySelector('.sticky-nav').scrollIntoView({behavior:'smooth'})">เริ่มเรียนรู้ →</button>
+    <button class="btn btn-ghost" onclick="showSection('compare')">เปรียบเทียบผลิตภัณฑ์</button>
+  </div>
+</section>
+
+<!-- ─── STICKY NAV ─── -->
+<nav class="sticky-nav">
+  <div class="nav-inner">
+    <button class="nav-btn active" onclick="showSection('overview')">🗺 ภาพรวม</button>
+    <button class="nav-btn" onclick="showSection('chat')">💬 Chat</button>
+    <button class="nav-btn" onclick="showSection('cowork')">🤖 Cowork</button>
+    <button class="nav-btn" onclick="showSection('code')">⌨️ Claude Code</button>
+    <button class="nav-btn" onclick="showSection('compare')">⚖️ เปรียบเทียบ</button>
+    <button class="nav-btn" onclick="showSection('tools')">🔧 เครื่องมือ</button>
+    <button class="nav-btn" onclick="showSection('techniques')">🧠 เทคนิค Expert</button>
+    <button class="nav-btn" onclick="showSection('plans')">💳 แผนการใช้งาน</button>
+  </div>
+</nav>
+
+<div class="main">
+
+<!-- ─────────────── OVERVIEW ─────────────── -->
+<div class="section active" id="overview">
+  <div class="sec-header">
+    <div class="sec-tag">🗺 ภาพรวม</div>
+    <h2>Claude มี 3 ผลิตภัณฑ์หลัก</h2>
+    <p>แต่ละตัวออกแบบมาสำหรับคนละกลุ่มและคนละงาน — รู้จักทุกตัวก่อนเลือกใช้</p>
+  </div>
+
+  <div class="product-grid">
+    <div class="product-card chat">
+      <span class="product-icon">💬</span>
+      <div class="product-name">Claude Chat</div>
+      <span class="product-badge badge-blue">ทุกคน</span>
+      <p class="product-desc">ประสบการณ์พื้นฐาน — สนทนา เขียน วิเคราะห์ ผ่าน Browser หรือ Desktop App ใช้ได้ทุกที่ทุกอุปกรณ์</p>
+      <div class="product-tags">
+        <span class="ptag">🌐 Browser</span>
+        <span class="ptag">🖥 Desktop</span>
+        <span class="ptag">📱 Mobile</span>
+      </div>
+    </div>
+
+    <div class="product-card cowork">
+      <span class="product-icon">🤖</span>
+      <div class="product-name">Cowork</div>
+      <span class="product-badge badge-gold">ผู้ใช้ทั่วไป+</span>
+      <p class="product-desc">AI Agent อัตโนมัติ ทำงานไฟล์ในคอมได้เอง ไม่ต้องอยู่หน้าจอ — สำหรับนักธุรกิจและผู้ใช้ที่ไม่ได้เป็นนักพัฒนา</p>
+      <div class="product-tags">
+        <span class="ptag">🖥 Desktop Only</span>
+        <span class="ptag">💰 Pro+</span>
+        <span class="ptag">🔒 Virtual Machine</span>
+      </div>
+    </div>
+
+    <div class="product-card code">
+      <span class="product-icon">⌨️</span>
+      <div class="product-name">Claude Code</div>
+      <span class="product-badge badge-green">นักพัฒนา</span>
+      <p class="product-desc">เครื่องมือเขียนโค้ดขั้นสูง รันใน Terminal เข้าถึงทั้ง Codebase แก้ Bug รัน Git ทำงานใน IDE — สำหรับ Developer โดยเฉพาะ</p>
+      <div class="product-tags">
+        <span class="ptag">⌨️ Terminal</span>
+        <span class="ptag">💻 VS Code</span>
+        <span class="ptag">🌐 Browser</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">
+      <div class="card-icon ci-blue">🗺</div>
+      <h3>ต้องใช้ตัวไหน? <small>แผนผังการตัดสินใจ</small></h3>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="sn">?</div>
+        <div class="step-body">
+          <strong>แค่อยากคุย ถามคำถาม เขียนงาน ทำในเบราวเซอร์</strong>
+          <span>→ ใช้ <span class="hl-blue">Claude Chat</span> ผ่านเว็บ claude.ai ได้เลย ไม่ต้องติดตั้งอะไร</span>
+        </div>
+      </div>
+      <div class="step">
+        <div class="sn">?</div>
+        <div class="step-body">
+          <strong>อยากให้ AI จัดการไฟล์ ทำงานอัตโนมัติ ไม่ต้องนั่งดู</strong>
+          <span>→ ใช้ <span class="hl">Cowork</span> ใน Desktop App (Pro ขึ้นไป)</span>
+        </div>
+      </div>
+      <div class="step">
+        <div class="sn">?</div>
+        <div class="step-body">
+          <strong>เป็น Developer อยากให้ช่วยเขียน/แก้โค้ดทั้ง Project</strong>
+          <span>→ ใช้ <span class="hl-green">Claude Code</span> ใน Terminal หรือ VS Code</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─────────────── CHAT ─────────────── -->
+<div class="section" id="chat">
+  <div class="sec-header">
+    <div class="sec-tag">💬 Claude Chat</div>
+    <h2>ทุกอย่างที่รู้เกี่ยวกับ Chat</h2>
+    <p>Interface หลัก ใช้ผ่านเบราวเซอร์หรือ Desktop App มีความสามารถครบสำหรับงานทั่วไป</p>
+  </div>
+
+  <!-- Browser vs Desktop -->
+  <div class="card">
+    <div class="card-title">
+      <div class="card-icon ci-blue">⚖️</div>
+      <h3>Browser vs Desktop App <small>ต่างกันยังไง?</small></h3>
+    </div>
+
+    <div class="compare-wrap" style="margin-top:16px;">
+      <table>
+        <thead>
+          <tr>
+            <th>คุณสมบัติ</th>
+            <th>🌐 Browser (claude.ai)</th>
+            <th>🖥 Desktop App</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>ติดตั้ง</td><td>ไม่ต้องติดตั้ง</td><td>ต้องดาวน์โหลดติดตั้ง</td></tr>
+          <tr><td>ความเร็วเปิด</td><td>~10-12 วินาที</td><td>~3 วินาที ⚡</td></tr>
+          <tr><td>การใช้ RAM</td><td>1.2-2GB ต่อ Tab</td><td>180-400MB เท่านั้น ✓</td></tr>
+          <tr><td>Hotkey ทั้งระบบ</td><td class="cross">✗</td><td class="check">✓ Alt+Space</td></tr>
+          <tr><td>Cowork Agent</td><td class="cross">✗</td><td class="check">✓</td></tr>
+          <tr><td>Claude Code GUI</td><td class="cross">✗</td><td class="check">✓</td></tr>
+          <tr><td>Artifact เสถียร</td><td class="partial">~ บางครั้ง Lag</td><td class="check">✓ เสถียรกว่า</td></tr>
+          <tr><td>Tab Reload หาย</td><td class="cross">เกิดได้ถ้าทิ้งไว้</td><td class="check">ไม่หาย</td></tr>
+          <tr><td>ทุกอุปกรณ์</td><td class="check">✓ ทุก OS</td><td>Windows & macOS</td></tr>
+          <tr><td>Mobile</td><td class="check">✓</td><td class="cross">✗</td></tr>
+          <tr><td>Share Links</td><td class="check">✓</td><td class="check">✓</td></tr>
+          <tr><td>MCP Extensions</td><td class="cross">✗</td><td class="check">✓ One-click install</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="pro-tip">
+      <div class="tip-i">🏆</div>
+      <p><strong>คำแนะนำ:</strong> ใช้ <strong>Desktop App</strong> สำหรับงานหนักตลอดวัน — เปิดเร็วกว่า กิน RAM น้อยกว่า ไม่ Tab reload พักงานค่อยสลับมา <strong>Browser</strong> ถ้าอยู่มือถือหรือต้องการแชร์ลิงก์</p>
+    </div>
+  </div>
+
+  <!-- Projects -->
+  <div class="card">
+    <div class="card-title">
+      <div class="card-icon ci-purple">📁</div>
+      <h3>Projects — หน่วยความจำถาวร <small>ฟีเจอร์สำคัญที่หลายคนมองข้าม</small></h3>
+    </div>
+    <p>โดยปกติ Claude จะ<strong> ลืมทุกอย่าง</strong>เมื่อขึ้นแชทใหม่ แต่ <span class="hl-purple">Projects</span> แก้ปัญหานี้ได้ — Claude จะจำบริบทโปรเจกต์ของคุณทุกครั้งที่คุยในนั้น</p>
+    <div class="steps">
+      <div class="step"><div class="sn blue">1</div><div class="step-body"><strong>สร้าง Project ใหม่</strong><span>กด + New Project ตั้งชื่อ เช่น "โปรเจกต์ Marketing Q1"</span></div></div>
+      <div class="step"><div class="sn blue">2</div><div class="step-body"><strong>เพิ่ม Project Instructions</strong><span>บอก Claude ว่าโปรเจกต์นี้คืออะไร ใครคือ Target, โทนที่ต้องการ ฯลฯ</span></div></div>
+      <div class="step"><div class="sn blue">3</div><div class="step-body"><strong>อัปโหลดไฟล์อ้างอิง</strong><span>Brand guideline, เอกสารบริษัท, ข้อมูลที่ต้องอ้างอิงบ่อย</span></div></div>
+      <div class="step"><div class="sn blue">4</div><div class="step-body"><strong>สนทนาในโปรเจกต์</strong><span>Claude จะจำ Context นี้ทุกครั้ง ไม่ต้องอธิบายซ้ำ</span></div></div>
+    </div>
+    <div class="ex-box">
+      <div class="ex-label">ตัวอย่าง Project Instruction ที่ดี</div>
+      <p><code>"คุณเป็น Marketing Strategist ของ บริษัท XYZ จำหน่ายซอฟต์แวร์ HR สำหรับ SME ไทย กลุ่มเป้าหมายคือ HR Manager อายุ 30-45 ปี ตอบเป็นภาษาไทย โทนเป็นมืออาชีพแต่เป็นกันเอง"</code></p>
+    </div>
+  </div>
+
+  <!-- Memory -->
+  <div class="card">
+    <div class="card-title">
+      <div class="card-icon ci-pink">🧠</div>
+      <h3>Memory — Claude จำคุณข้ามแชท</h3>
+    </div>
+    <p>เปิดใช้ Memory ใน Settings → Claude จะจำข้อมูลสำคัญของคุณ เช่น ชื่อ อาชีพ สไตล์ที่ชอบ และนำมาใช้ในทุกการสนทนา</p>
+    <div class="tip">
+      <div class="tip-i">💡</div>
+      <p><strong>เปิดใช้ Memory:</strong> ไปที่ Settings → Features → เปิด "Generate Memory from Chat History"</p>
+    </div>
+  </div>
+
+  <!-- Extended Thinking -->
+  <div class="card">
+    <div class="card-title">
+      <div class="card-icon ci-gold">🤔</div>
+      <h3>Extended Thinking — คิดลึกกว่าปกติ</h3>
+    </div>
+    <p>เปิด "Extended Thinking" สำหรับงานที่ซับซ้อน — Claude จะใช้เวลาคิดนานขึ้น แต่ผลลัพธ์แม่นยำและลึกกว่ามาก เหมาะกับ: การวิเคราะห์เชิงกลยุทธ์, โจทย์ logic, การเขียนโค้ดซับซ้อน</p>
+    <div class="warn">
+      <div class="tip-i">⚠️</div>
+      <p><strong>ข้อควรระวัง:</strong> Extended Thinking ใช้ Token มากกว่าปกติ 3-5x ทำให้ถึงขีดจำกัดการใช้งานเร็วขึ้น — ใช้เฉพาะงานที่ซับซ้อนจริงๆ</p>
+    </div>
+  </div>
+</div>
+
+<!-- ─────────────── COWORK ─────────────── -->
+<div class="section" id="cowork">
+  <div class="sec-header">
+    <div class="sec-tag">🤖 Cowork</div>
+    <h2>Cowork — AI Agent บนเครื่องคุณ</h2>
+    <p>บอกงาน แล้วออกไปทำอย่างอื่น — Claude จัดการให้เองทั้งหมด</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">
+      <div class="card-icon ci-gold">⚡</div>
+      <h3>Cowork คืออะไร? <small>ต่างจาก Chat ยังไง?</small></h3>
+    </div>
+    <div class="grid-2" style="margin-top:16px;">
+      <div style="background:rgba(107,159,255,0.05); border:1px solid rgba(107,159,255,0.15); border-radius:12px; padding:20px;">
+        <div style="font-size:20px; margin-bottom:10px;">💬</div>
+        <div style="font-weight:700; margin-bottom:8px; color:var(--blue);">Chat ปกติ</div>
+        <ul style="color:var(--muted); font-size:14px; line-height:2; padding-left:18px;">
+          <li>ตอบทีละคำถาม</li>
+          <li>ต้องนั่งดูและสั่งต่อเอง</li>
+          <li>ไม่ได้แตะไฟล์ในเครื่อง</li>
+          <li>ทำงานได้ใน Browser</li>
+        </ul>
+      </div>
+      <div style="background:rgba(226,185,106,0.05); border:1px solid rgba(226,185,106,0.15); border-radius:12px; padding:20px;">
+        <div style="font-size:20px; margin-bottom:10px;">🤖</div>
+        <div style="font-weight:700; margin-bottom:8px; color:var(--gold);">Cowork (Agent)</div>
+        <ul style="color:var(--muted); font-size:14px; line-height:2; padding-left:18px;">
+          <li>วางแผนและทำงานเป็น Steps</li>
+          <li>ทำงานได้โดยไม่ต้องนั่งดู</li>
+          <li>เข้าถึงและแก้ไขไฟล์ในเครื่องได้</li>
+          <li>ต้องใช้ Desktop App เท่านั้น</li>
+          <li>รัน Sub-agents ขนานได้</li>
+          <li>ตั้งตาราง Schedule ได้</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">
+      <div class="card-icon ci-gold">🛡</div>
+      <h3>ความปลอดภัย — Virtual Machine</h3>
+    </div>
+    <p>Cowork ทำงานใน <span class="hl">Virtual Machine (VM)</span> ที่แยกออกจากระบบหลัก ไฟล์และข้อมูลของคุณ<strong>ไม่ออกจากเครื่อง</strong> ไม่ถูกนำไป Train และ Claude จะขอ Permission ก่อนลบไฟล์เสมอ</p>
+    <div class="warn">
+      <div class="tip-i">⚠️</div>
+      <p><strong>ก่อนใช้ครั้งแรก:</strong> สำรองข้อมูลสำคัญก่อน และเริ่มกับโฟลเดอร์ที่ไม่สำคัญก่อนเพื่อเรียนรู้การทำงาน</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">
+      <div class="card-icon ci-purple">🚀</div>
+      <h3>วิธีเริ่มใช้งาน Cowork</h3>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="sn">1</div><div class="step-body"><strong>ดาวน์โหลด Claude Desktop App</strong><span>claude.ai/download — ใช้ได้ทั้ง Windows 10/11 และ macOS</span></div></div>
+      <div class="step"><div class="sn">2</div><div class="step-body"><strong>Login ด้วยบัญชี Pro/Max/Team/Enterprise</strong><span>Cowork ต้องการแผนชำระเงิน</span></div></div>
+      <div class="step"><div class="sn">3</div><div class="step-body"><strong>กดแท็บ "Cowork" ในแอป</strong><span>จะมี mode selector อยู่ด้านบน</span></div></div>
+      <div class="step"><div class="sn">4</div><div class="step-body"><strong>เลือกโฟลเดอร์ที่ต้องการทำงาน</strong><span>ลาก-วางโฟลเดอร์เข้า Cowork หรือเลือกใน File Browser</span></div></div>
+      <div class="step"><div class="sn">5</div><div class="step-body"><strong>บอก Task ที่ต้องการ</strong><span>อธิบายผลลัพธ์ที่ต้องการ Claude จะวางแผนและลงมือทำ</span></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">
+      <div class="card-icon ci-green">✨</div>
+      <h3>งานที่ Cowork ทำได้ดีที่สุด</h3>
+    </div>
+    <div class="grid-2" style="margin-top:12px;">
+      <div class="ex-box" style="margin:0;">
+        <div class="ex-label">📄 จัดการเอกสาร</div>
+        <p><code>"PDF 50 ใบในโฟลเดอร์นี้ — ดึงวันที่และยอดเงิน แล้วสรุปเป็น Excel"</code></p>
+      </div>
+      <div class="ex-box" style="margin:0;">
+        <div class="ex-label">📊 วิเคราะห์ข้อมูล</div>
+        <p><code>"วิเคราะห์ไฟล์ Excel ยอดขาย และสร้างรายงาน Word พร้อมกราฟ"</code></p>
+      </div>
+      <div class="ex-box" style="margin:0;">
+        <div class="ex-label">🗂 จัดระเบียบไฟล์</div>
+        <p><code>"จัดไฟล์ในโฟลเดอร์ Downloads แยกตามประเภทและปี"</code></p>
+      </div>
+      <div class="ex-box" style="margin:0;">
+        <div class="ex-label">⏰ Schedule Task</div>
+        <p><code>"/schedule สรุปอีเมลทุกเช้า 8.00 น. และบันทึกใน Daily Report"</code></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">
+      <div class="card-icon ci-blue">🔌</div>
+      <h3>Connectors & Plugins</h3>
+    </div>
+    <p>เชื่อมต่อ Cowork กับบริการภายนอกผ่าน <span class="hl-blue">Connectors</span> — มีทั้ง Web connectors (ผ่าน API) และ Desktop extensions (เข้าถึงระบบโดยตรง)</p>
+    <div class="tip">
+      <div class="tip-i">💡</div>
+      <p><strong>ตั้งค่า Global Instructions:</strong> Settings → Cowork → Edit — บอก Claude ว่าคุณคือใคร ทำงานอะไร ชอบรูปแบบผลลัพธ์แบบไหน เพื่อให้ทุก Task เป็นไปตามที่คุณต้องการอัตโนมัติ</p>
+    </div>
+  </div>
+</div>
+
+<!-- ─────────────── CLAUDE CODE ─────────────── -->
+<div class="section" id="code">
+  <div class="sec-header">
+    <div class="sec-tag">⌨️ Claude Code</div>
+    <h2>Claude Code — พลังสำหรับ Developer</h2>
+    <p>AI Coding Agent ที่เข้าใจ Codebase ทั้งหมดของคุณ — แก้ Bug, เพิ่มฟีเจอร์, รัน Tests, จัดการ Git</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">
+      <div class="card-icon ci-green">⚡</div>
+      <h3>Claude Code คืออะไร?</h3>
+    </div>
+    <p>Claude Code รันใน <span class="hl-green">Terminal</span> และ IDE ของคุณ — มันไม่ใช่แค่ Chatbot เขียนโค้ด มันเข้าใจ Codebase ทั้งโปรเจกต์ รันคำสั่ง, แก้ไขหลายไฟล์พร้อมกัน, รัน Tests, และ Commit Git ได้เองด้วย</p>
+    <div class="grid-3" style="margin-top:20px;">
+      <div style="background:rgba(74,222,128,0.06); border:1px solid rgba(74,222,128,0.15); border-radius:12px; padding:18px; text-align:center;">
+        <div style="font-size:28px; margin-bottom:8px;">🧠</div>
+        <div style="font-weight:700; margin-bottom:6px;">200K Token Context</div>
+        <div style="color:var(--muted); font-size:13px;">จำ Codebase ทั้งโปรเจกต์ขนาดใหญ่ได้</div>
+      </div>
+      <div style="background:rgba(74,222,128,0.06); border:1px solid rgba(74,222,128,0.15); border-radius:12px; padding:18px; text-align:center;">
+        <div style="font-size:28px; margin-bottom:8px;">🔀</div>
+        <div style="font-weight:700; margin-bottom:6px;">Multi-Agent</div>
+        <div style="color:var(--muted); font-size:13px;">หลาย Agent ทำงานพร้อมกัน</div>
+      </div>
+      <div style="background:rgba(74,222,128,0.06); border:1px solid rgba(74,222,128,0.15); border-radius:12px; padding:18px; text-align:center;">
+        <div style="font-size:28px; margin-bottom:8px;">🔧</div>
+        <div style="font-weight:700; margin-bottom:6px;">Git Aware</div>
+        <div style="color:var(--muted); font-size:13px;">รู้ Branch, Diff, Commit History</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">
+      <div class="card-icon ci-green">📦</div>
+      <h3>วิธีติดตั้ง Claude Code</h3>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="sn green">1</div><div class="step-body"><strong>ต้องมี Node.js</strong><span>ดาวน์โหลดจาก nodejs.org (LTS version)</span></div></div>
+      <div class="step"><div class="sn green">2</div><div class="step-body"><strong>ติดตั้งผ่าน npm</strong><span>(ดูคำสั่งด้านล่าง)</span></div></div>
+      <div class="step"><div class="sn green">3</div><div class="step-body"><strong>Login ด้วยบัญชี Claude หรือ API Key</strong><span>สามารถใช้ Pro/Max plan หรือ Console API account</span></div></div>
+      <div class="step"><div class="sn green">4</div><div class="step-body"><strong>รัน claude ใน Terminal</strong><span>ใน Project folder ที่ต้องการ</span></div></div>
+    </div>
+    <div class="code-ex">
+<span class="cmt"># ติดตั้ง Claude Code</span>
+<span class="cmd">npm install -g @anthropic-ai/claude-code</span>
+
+<span class="cmt"># ไปที่ Project folder แล้วเริ่มใช้</span>
+<span class="cmd">cd your-project</span>
+<span class="cmd">claude</span>
+
+<span class="cmt"># Windows ต้องติดตั้ง Git for Windows ก่อน</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">
+      <div class="card-icon ci-green">🔥</div>
+      <h3>ฟีเจอร์ที่ใช้บ่อยที่สุด</h3>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="sn check-icon">✓</div>
+        <div class="step-body">
+          <strong>Plan Mode — วางแผนก่อนลงมือ</strong>
+          <span>Claude จะถามคำถาม สร้าง plan.md ให้คุณตรวจสอบก่อน แล้วค่อย execute — ป้องกันผิดพลาด</span>
+        </div>
+      </div>
+      <div class="step">
+        <div class="sn check-icon">✓</div>
+        <div class="step-body">
+          <strong>CLAUDE.md — Custom Instructions สำหรับโปรเจกต์</strong>
+          <span>ไฟล์ในโปรเจกต์ที่ Claude อ่านทุก Session — ใส่ Coding standards, Architecture decisions, Preferred libraries</span>
+        </div>
+      </div>
+      <div class="step">
+        <div class="sn check-icon">✓</div>
+        <div class="step-body">
+          <strong>Auto Memory — จำสิ่งที่เรียนรู้เอง</strong>
+          <span>Claude บันทึก build commands, debugging insights ไว้ใช้ต่อในครั้งหน้าโดยอัตโนมัติ</span>
+        </div>
+      </div>
+      <div class="step">
+        <div class="sn check-icon">✓</div>
+        <div class="step-body">
+          <strong>MCP Integration — เชื่อมกับ Jira, GitHub, Drive</strong>
+          <span>ดึง Design doc ใน Drive, อัพเดท Ticket ใน Jira, Pull ข้อมูลจาก Slack ได้ระหว่างทำงาน</span>
+        </div>
+      </div>
+    </div>
+    <div class="code-ex">
+<span class="cmt"># ตัวอย่างคำสั่งใน Claude Code</span>
+<span class="str">> แก้ Bug ในไฟล์ auth.py ที่ทำให้ Login ไม่ได้</span>
+<span class="str">> เพิ่ม Dark Mode ให้กับ Component ทั้งหมดใน /src/components</span>
+<span class="str">> Review PR #142 และบอกว่ามี Security issue ไหม</span>
+<span class="str">> เขียน Unit test สำหรับ UserService ให้ Coverage 80%+</span>
+
+<span class="cmt"># Pipe command (ขั้นสูง)</span>
+<span class="cmd">git diff main --name-only | claude -p <span class="str">"review these files for security issues"</span></span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">
+      <div class="card-icon ci-blue">🌐</div>
+      <h3>ใช้ใน IDE — VS Code, Cursor, JetBrains</h3>
+    </div>
+    <p>ติดตั้ง Extension ใน VS Code หรือ IDE ที่ชอบ แล้วเห็น Claude's changes เป็น <span class="hl-blue">Visual Diff</span> ได้ทันที ไม่ต้องสลับหน้าต่าง</p>
+    <div class="ex-box">
+      <div class="ex-label">IDE ที่รองรับ</div>
+      <p>VS Code · Cursor · Windsurf · JetBrains (IntelliJ, PyCharm, WebStorm ฯลฯ)</p>
+    </div>
+  </div>
+</div>
+
+<!-- ─────────────── COMPARE ─────────────── -->
+<div class="section" id="compare">
+  <div class="sec-header">
+    <div class="sec-tag">⚖️ เปรียบเทียบ</div>
+    <h2>Chat vs Cowork vs Claude Code</h2>
+    <p>ตารางเปรียบเทียบฉบับสมบูรณ์</p>
+  </div>
+
+  <div class="compare-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>คุณสมบัติ</th>
+          <th>💬 Chat</th>
+          <th>🤖 Cowork</th>
+          <th>⌨️ Claude Code</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>ใช้ผ่าน</td><td>Browser / Desktop / Mobile</td><td>Desktop App เท่านั้น</td><td>Terminal / IDE / Desktop</td></tr>
+        <tr><td>ต้องการแผน</td><td>Free / Pro / Team</td><td>Pro ขึ้นไป</td><td>Pro / Console API</td></tr>
+        <tr><td>เหมาะกับ</td><td>ทุกคน</td><td>ผู้ใช้ทั่วไปที่ต้องการ Automation</td><td>Developer / Data Scientist</td></tr>
+        <tr><td>เข้าถึงไฟล์ในเครื่อง</td><td class="partial">~ อัปโหลดเองเท่านั้น</td><td class="check">✓ อัตโนมัติ</td><td class="check">✓ เต็มรูปแบบ</td></tr>
+        <tr><td>ทำงานอัตโนมัติ (ไม่ต้องนั่งดู)</td><td class="cross">✗</td><td class="check">✓</td><td class="check">✓</td></tr>
+        <tr><td>รัน Terminal Commands</td><td class="cross">✗</td><td class="partial">~ ใน VM</td><td class="check">✓ เต็มรูปแบบ</td></tr>
+        <tr><td>Git Aware</td><td class="cross">✗</td><td class="cross">✗</td><td class="check">✓</td></tr>
+        <tr><td>Multi-Agent Parallel</td><td class="cross">✗</td><td class="check">✓</td><td class="check">✓</td></tr>
+        <tr><td>Schedule Tasks</td><td class="cross">✗</td><td class="check">✓ /schedule</td><td class="cross">✗</td></tr>
+        <tr><td>Virtual Machine (ปลอดภัย)</td><td class="cross">✗</td><td class="check">✓</td><td class="cross">✗ ใช้ระบบจริง</td></tr>
+        <tr><td>MCP / Extensions</td><td class="partial">~ Desktop เท่านั้น</td><td class="check">✓</td><td class="check">✓</td></tr>
+        <tr><td>ความยากในการตั้งค่า</td><td>⭐ ง่ายมาก</td><td>⭐⭐ ปานกลาง</td><td>⭐⭐⭐ ต้องความรู้ Terminal</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="grid-3" style="margin-top:8px;">
+    <div class="card">
+      <div style="font-size:28px; margin-bottom:12px;">💬</div>
+      <h3 style="margin-bottom:8px; color:var(--blue);">เลือก Chat เมื่อ</h3>
+      <ul style="color:var(--muted); font-size:14px; line-height:2; padding-left:18px;">
+        <li>ต้องการตอบคำถามเร็วๆ</li>
+        <li>เขียน แปล สรุปเอกสาร</li>
+        <li>ใช้ในมือถือหรือเครื่องที่ไม่ใช่ของตัวเอง</li>
+        <li>เพิ่งเริ่มใช้ Claude</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div style="font-size:28px; margin-bottom:12px;">🤖</div>
+      <h3 style="margin-bottom:8px; color:var(--gold);">เลือก Cowork เมื่อ</h3>
+      <ul style="color:var(--muted); font-size:14px; line-height:2; padding-left:18px;">
+        <li>มีงานซ้ำๆ ที่อยากให้ทำอัตโนมัติ</li>
+        <li>ต้องจัดการไฟล์จำนวนมาก</li>
+        <li>ไม่ถนัด Terminal หรือโค้ด</li>
+        <li>ต้องการ Schedule งาน</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div style="font-size:28px; margin-bottom:12px;">⌨️</div>
+      <h3 style="margin-bottom:8px; color:var(--green);">เลือก Claude Code เมื่อ</h3>
+      <ul style="color:var(--muted); font-size:14px; line-height:2; padding-left:18px;">
+        <li>เป็น Developer หรือ Data Scientist</li>
+        <li>ต้องการแก้ Bug / Refactor โค้ด</li>
+        <li>ทำงานกับ Repository ขนาดใหญ่</li>
+        <li>ต้องการ CI/CD Integration</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ─────────────── TOOLS ─────────────── -->
+<div class="section" id="tools">
+  <div class="sec-header">
+    <div class="sec-tag">🔧 เครื่องมือ</div>
+    <h2>เครื่องมือทั้งหมดของ Claude</h2>
+    <p>เครื่องมือเสริมที่ทำให้ Claude ทรงพลังยิ่งขึ้น</p>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title"><div class="card-icon ci-blue">🔍</div>
+        <h3>Web Search <small>ค้นข้อมูล Real-time</small></h3>
+      </div>
+      <p>Claude ค้นข้อมูลจากเว็บได้ — ข่าวสาร ราคา สถิติล่าสุด ไม่ต้องกังวลเรื่อง Knowledge Cutoff</p>
+      <div class="ex-box"><div class="ex-label">ใช้สำหรับ</div><p>ราคาหุ้น, ข่าวล่าสุด, ข้อมูลที่เปลี่ยนบ่อย, ตรวจสอบข้อเท็จจริง</p></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><div class="card-icon ci-purple">🔬</div>
+        <h3>Deep Research <small>วิจัยเชิงลึก</small></h3>
+      </div>
+      <p>ค้นคว้าหัวข้อซับซ้อนจากหลายแหล่ง รวบรวมและสังเคราะห์ข้อมูลเป็นรายงาน — ใช้เวลานานกว่า แต่ครอบคลุมกว่ามาก</p>
+      <div class="ex-box"><div class="ex-label">เปิดใช้</div><p>Settings → Features → เปิด "Deep Research"</p></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><div class="card-icon ci-green">💻</div>
+        <h3>Code Execution <small>รันโค้ดได้จริง</small></h3>
+      </div>
+      <p>Claude รัน Python ได้จริงใน Sandbox — คำนวณข้อมูล วิเคราะห์ไฟล์ สร้างกราฟ ผลลัพธ์แม่นยำ 100%</p>
+      <div class="ex-box"><div class="ex-label">ตัวอย่าง</div><p><code>"วิเคราะห์ไฟล์ CSV นี้ แล้วสร้างกราฟแสดงแนวโน้ม"</code></p></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><div class="card-icon ci-gold">🎨</div>
+        <h3>Artifacts <small>ผลลัพธ์ Interactive</small></h3>
+      </div>
+      <p>Claude สร้างเว็บแอป, React Component, กราฟ, SVG ที่ใช้งานได้จริงในบทสนทนา</p>
+      <div class="ex-box"><div class="ex-label">ตัวอย่าง</div><p><code>"สร้าง Dashboard แสดงยอดขายรายเดือน แบบ Interactive"</code></p></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><div class="card-icon ci-pink">📧</div>
+        <h3>Gmail Connector <small>จัดการอีเมล</small></h3>
+      </div>
+      <p>อ่านอีเมล สรุปกล่องจดหมาย ร่างอีเมลตอบกลับ และส่งอีเมลผ่าน Claude</p>
+      <div class="ex-box"><div class="ex-label">ตัวอย่าง</div><p><code>"สรุปอีเมลที่ยังไม่ได้อ่าน 10 ฉบับล่าสุด"</code></p></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><div class="card-icon ci-blue">📅</div>
+        <h3>Google Calendar <small>จัดการตารางงาน</small></h3>
+      </div>
+      <p>ดูนัดหมาย เพิ่มกิจกรรม และวางแผนตารางเวลาผ่านการสนทนาธรรมชาติ</p>
+      <div class="ex-box"><div class="ex-label">ตัวอย่าง</div><p><code>"วันพรุ่งนี้ว่างช่วงไหน เพิ่มประชุม 2 ชั่วโมงให้ด้วย"</code></p></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><div class="card-icon ci-green">💾</div>
+        <h3>Google Drive <small>ค้นหาและอ่านไฟล์</small></h3>
+      </div>
+      <p>ค้นหาไฟล์ใน Drive อ่านและสรุป Google Docs, Sheets, Slides</p>
+      <div class="ex-box"><div class="ex-label">ตัวอย่าง</div><p><code>"หารายงาน Q3 ใน Drive แล้วสรุปให้หน่อย"</code></p></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><div class="card-icon ci-purple">🎨</div>
+        <h3>Canva Integration <small>สร้างงานกราฟิก</small></h3>
+      </div>
+      <p>สร้างและแก้ไขงานออกแบบใน Canva ผ่านคำสั่งภาษาธรรมชาติ</p>
+      <div class="ex-box"><div class="ex-label">ตัวอย่าง</div><p><code>"สร้าง Instagram post สำหรับโปรโมทสินค้าใหม่ใน Canva"</code></p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ─────────────── TECHNIQUES ─────────────── -->
+<div class="section" id="techniques">
+  <div class="sec-header">
+    <div class="sec-tag">🧠 เทคนิค Expert</div>
+    <h2>Prompt Engineering ขั้นสูง</h2>
+    <p>เทคนิคที่ทำให้ผลลัพธ์ดีขึ้นอย่างเห็นได้ชัด — เรียนรู้ครั้งเดียวใช้ได้ตลอดชีวิต</p>
+  </div>
+
+  <div class="grid-2" style="margin-bottom:24px;">
+    <div class="tech-card">
+      <div class="tech-num">01</div>
+      <h4>🎭 กำหนด Role ให้ชัดเจน</h4>
+      <p>บอกว่าต้องการให้ Claude เป็นใครก่อนเริ่ม</p>
+      <div class="ex">❌ "ช่วยเขียนอีเมลให้หน่อย"<br>✅ "คุณเป็น CMO ของบริษัท SaaS ช่วยเขียนอีเมลเชิญลูกค้า B2B ทดลองใช้ฟรี"</div>
+    </div>
+
+    <div class="tech-card">
+      <div class="tech-num">02</div>
+      <h4>🎯 ระบุผู้รับสาร</h4>
+      <p>บอก Claude ว่าผู้รับสารคือใคร ปรับภาษาและระดับได้ถูกต้อง</p>
+      <div class="ex">✅ "อธิบายให้นักเรียน ม.3 เข้าใจ"<br>✅ "เขียนสำหรับ C-Level Executive"<br>✅ "สำหรับคนไม่รู้เรื่องเทคนิค"</div>
+    </div>
+
+    <div class="tech-card">
+      <div class="tech-num">03</div>
+      <h4>📐 กำหนดรูปแบบผลลัพธ์</h4>
+      <p>บอกก่อนว่าต้องการผลลัพธ์หน้าตายังไง</p>
+      <div class="ex">✅ "ตอบเป็น 5 ข้อ ข้อละ 2 ประโยค"<br>✅ "ใช้ตาราง Markdown"<br>✅ "ไม่เกิน 150 คำ"</div>
+    </div>
+
+    <div class="tech-card">
+      <div class="tech-num">04</div>
+      <h4>🔗 ให้ Context เพียงพอ</h4>
+      <p>ยิ่งให้ข้อมูลพื้นหลังมาก ผลลัพธ์ยิ่งตรง</p>
+      <div class="ex">✅ แนบไฟล์ที่เกี่ยวข้อง<br>✅ บอกบริบทธุรกิจ<br>✅ ระบุข้อจำกัดหรือสิ่งที่ไม่ต้องการ</div>
+    </div>
+
+    <div class="tech-card">
+      <div class="tech-num">05</div>
+      <h4>🔄 ให้ตัวอย่าง (Few-shot)</h4>
+      <p>ให้ตัวอย่าง Input-Output เพื่อบอกรูปแบบที่ต้องการ</p>
+      <div class="ex">✅ "เขียนแบบนี้: [ตัวอย่าง 1], [ตัวอย่าง 2] แล้วทำแบบเดียวกันกับ..."</div>
+    </div>
+
+    <div class="tech-card">
+      <div class="tech-num">06</div>
+      <h4>🧩 แบ่งงานใหญ่เป็นชิ้น</h4>
+      <p>อย่าถามรวดเดียว แบ่ง Process เป็นขั้นๆ</p>
+      <div class="ex">Step 1: วิเคราะห์ → Step 2: วางโครงสร้าง → Step 3: เขียน → Step 4: ตรวจสอบ</div>
+    </div>
+
+    <div class="tech-card">
+      <div class="tech-num">07</div>
+      <h4>🤔 ขอให้ "คิดออกเสียง"</h4>
+      <p>บอกให้ Claude แสดง Reasoning ก่อนตอบ เพิ่มความแม่นยำ</p>
+      <div class="ex">✅ "คิดทีละขั้นตอนก่อนตอบ"<br>✅ "อธิบาย reasoning ของคุณด้วย"</div>
+    </div>
+
+    <div class="tech-card">
+      <div class="tech-num">08</div>
+      <h4>🔁 Iterate อย่างมีทิศทาง</h4>
+      <p>ถ้าไม่ถูกใจ บอกให้ปรับเป็นด้านๆ ไม่ใช่ขอใหม่ทั้งหมด</p>
+      <div class="ex">✅ "ดีแล้ว แต่ทำให้สั้นกว่า 50% และ aggressive กว่านี้"<br>✅ "ส่วนที่สองปรับโทนให้เป็นทางการขึ้น"</div>
+    </div>
+  </div>
+
+  <hr class="sep">
+
+  <div class="sec-header">
+    <div class="sec-tag">⚡ Pro Tips</div>
+    <h2>เทคนิคที่คนส่วนใหญ่ไม่รู้</h2>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="card-icon ci-gold">👁</div><h3>ดูก่อนว่า Claude เข้าใจถูกไหม</h3></div>
+    <p>ก่อนงานใหญ่ ลองถาม Claude ว่าเข้าใจ Task ว่าอะไร แล้วดูก่อนว่าถูกทิศหรือเปล่า</p>
+    <div class="ex-box"><div class="ex-label">ตัวอย่าง</div><p><code>"ก่อนเริ่ม สรุปให้ฉันฟังก่อนว่าคุณเข้าใจว่าฉันต้องการอะไร"</code></p></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="card-icon ci-purple">🎭</div><h3>Persona Injection — เปลี่ยน "บุคลิก" Claude</h3></div>
+    <p>สั่งให้ Claude เล่น Role ที่เฉพาะเจาะจงตลอดการสนทนา ทำให้คำตอบอยู่ในบริบทของผู้เชี่ยวชาญจริงๆ</p>
+    <div class="ex-box"><div class="ex-label">ตัวอย่าง</div><p><code>"ตลอดการสนทนานี้ คุณคือ Senior UX Researcher ที่ทำงานกับ B2C App ในเอเชียตะวันออกเฉียงใต้มา 10 ปี — ตอบจากมุมมองนั้น"</code></p></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="card-icon ci-blue">🚫</div><h3>Negative Prompting — บอกสิ่งที่ไม่ต้องการ</h3></div>
+    <p>บอกทั้งสิ่งที่ต้องการ และสิ่งที่ไม่ต้องการ ลดโอกาสได้ผลลัพธ์ที่ไม่ถูกใจ</p>
+    <div class="ex-box"><div class="ex-label">ตัวอย่าง</div><p><code>"เขียนบทความ... ห้ามใช้ Bullet points ห้ามขึ้นต้นด้วย 'ในยุคปัจจุบัน' ห้ามเกิน 500 คำ"</code></p></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="card-icon ci-green">📋</div><h3>System Prompt Template ส่วนตัว</h3></div>
+    <p>สร้าง Template prompt มาตรฐานสำหรับงานที่ทำบ่อย เก็บไว้ใน Notes แล้ว copy-paste เมื่อต้องการ</p>
+    <div class="ex-box">
+      <div class="ex-label">Template ตัวอย่าง — สรุปประชุม</div>
+      <p><code>"คุณเป็น Executive Assistant คัด Action Items และ Key Decisions จากบันทึกการประชุมนี้ จัดเป็น: 1) สรุป 3 ประโยค 2) Action Items + Owner + Deadline 3) Decisions ที่ตัดสินใจแล้ว: [วาง transcript ที่นี่]"</code></p>
+    </div>
+  </div>
+
+  <hr class="sep">
+
+  <!-- Limitations -->
+  <div class="sec-header">
+    <div class="sec-tag">⚠️ ข้อจำกัด</div>
+    <h2>สิ่งที่ควรรู้ก่อนใช้งาน</h2>
+  </div>
+
+  <div class="grid-2">
+    <div class="warn" style="border-radius:16px;">
+      <div>
+        <p><strong>ลืมทุกอย่างเมื่อขึ้นแชทใหม่</strong></p>
+        <p style="margin-top:8px; font-size:13px;">แก้ด้วย: ใช้ Projects หรือเปิด Memory ใน Settings</p>
+      </div>
+    </div>
+    <div class="warn" style="border-radius:16px;">
+      <div>
+        <p><strong>อาจผิดพลาดได้ โดยเฉพาะข้อเท็จจริง</strong></p>
+        <p style="margin-top:8px; font-size:13px;">แก้ด้วย: เปิด Web Search หรือตรวจสอบข้อมูลสำคัญซ้ำ</p>
+      </div>
+    </div>
+    <div class="warn" style="border-radius:16px;">
+      <div>
+        <p><strong>มี Usage Limit ต่อวัน</strong></p>
+        <p style="margin-top:8px; font-size:13px;">Extended Thinking และ Cowork ใช้ Limit เร็วกว่า Chat ปกติ</p>
+      </div>
+    </div>
+    <div class="warn" style="border-radius:16px;">
+      <div>
+        <p><strong>ไม่ใช่ผู้เชี่ยวชาญกฎหมาย/การแพทย์/การเงิน</strong></p>
+        <p style="margin-top:8px; font-size:13px;">ใช้เป็นข้อมูลเบื้องต้น ปรึกษาผู้เชี่ยวชาญก่อนตัดสินใจสำคัญ</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─────────────── PLANS ─────────────── -->
+<div class="section" id="plans">
+  <div class="sec-header">
+    <div class="sec-tag">💳 แผนการใช้งาน</div>
+    <h2>เลือกแผนที่เหมาะกับคุณ</h2>
+    <p>ราคาและฟีเจอร์แต่ละแผน (ราคา USD)</p>
+  </div>
+
+  <div class="plan-grid">
+    <div class="plan-card">
+      <div class="plan-name">Free</div>
+      <div class="plan-price">$0 <small>/เดือน</small></div>
+      <div class="plan-desc">เริ่มต้นใช้งาน</div>
+      <ul class="plan-features">
+        <li>Claude Sonnet (limit ต่อวัน)</li>
+        <li>Web & Mobile</li>
+        <li>Basic Projects</li>
+        <li>File uploads</li>
+      </ul>
+    </div>
+
+    <div class="plan-card" style="border-color:var(--gold);">
+      <div class="plan-name" style="color:var(--gold);">Pro</div>
+      <div class="plan-price">$20 <small>/เดือน</small></div>
+      <div class="plan-desc">ผู้ใช้ส่วนตัว</div>
+      <ul class="plan-features">
+        <li>Opus 4.6 + Sonnet 4.6</li>
+        <li>Extended Thinking</li>
+        <li>Cowork (Desktop)</li>
+        <li>Web Search</li>
+        <li>Projects + Memory</li>
+        <li>Claude Code access</li>
+      </ul>
+    </div>
+
+    <div class="plan-card" style="border-color:var(--purple);">
+      <div class="plan-name" style="color:var(--purple);">Max</div>
+      <div class="plan-price">$100-200 <small>/เดือน</small></div>
+      <div class="plan-desc">Heavy users</div>
+      <ul class="plan-features">
+        <li>ทุกอย่างใน Pro</li>
+        <li>Usage limit สูงกว่า 5x</li>
+        <li>Cowork usage มากกว่า</li>
+        <li>เหมาะสำหรับใช้งานหนัก</li>
+      </ul>
+    </div>
+
+    <div class="plan-card">
+      <div class="plan-name">Team</div>
+      <div class="plan-price">$30 <small>/user/เดือน</small></div>
+      <div class="plan-desc">ทีม 5-150 คน</div>
+      <ul class="plan-features">
+        <li>ทุกอย่างใน Pro</li>
+        <li>Admin controls</li>
+        <li>Team shared projects</li>
+        <li>Min. 5 users</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="card-icon ci-gold">💡</div><h3>เริ่มต้นจาก Free แล้วค่อย Upgrade</h3></div>
+    <p>ลองใช้ Free ก่อนเพื่อรู้สึกว่าชอบไหม แล้วค่อย Upgrade เป็น Pro เมื่อต้องการ Cowork, Extended Thinking, หรือ limit ที่สูงขึ้น</p>
+    <div class="pro-tip" style="margin-top:16px;">
+      <div class="tip-i">🚀</div>
+      <p><strong>ดาวน์โหลด Desktop App:</strong> ไปที่ <strong>claude.ai/download</strong> — ใช้ได้ฟรีกับทุกแผน รองรับ macOS และ Windows 10/11</p>
+    </div>
+  </div>
+</div>
+
+</div><!-- end main -->
+
+<script>
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  // find matching nav btn
+  document.querySelectorAll('.nav-btn').forEach(b => {
+    if (b.getAttribute('onclick') && b.getAttribute('onclick').includes("'"+id+"'")) {
+      b.classList.add('active');
+    }
+  });
+  window.scrollTo({ top: document.querySelector('.sticky-nav').offsetTop - 10, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
